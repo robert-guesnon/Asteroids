@@ -20,6 +20,7 @@ def main():
                 return
             
         screen.fill("black")
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
         # limit fps to 60 return delta time in seconds 
