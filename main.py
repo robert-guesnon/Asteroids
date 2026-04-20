@@ -1,6 +1,8 @@
 from constants import *
 from logger import log_state
 from player import Player
+from asteroid import Asteroids
+from asteroidfield import AsteroidField
 import pygame
 
 VERSION = pygame.version.ver
@@ -15,7 +17,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
-    player= Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)    
+    player= Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)   
+
+    asteroids = pygame.sprite.Group()
+    Asteroids.containers = (asteroids, updatable, drawable) 
+    AsteroidField.containers = (updatable)
+    asteriodfeild = AsteroidField()
     while True:
         log_state()
         for event in pygame.event.get():
