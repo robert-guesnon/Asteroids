@@ -1,7 +1,7 @@
 from constants import *
 from logger import log_state, log_event
 from player import Player
-from asteroid import Asteroids
+from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from shot import Shot
 import pygame, sys
@@ -21,7 +21,7 @@ def main():
     player= Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)   
 
     asteroids = pygame.sprite.Group()
-    Asteroids.containers = (asteroids, updatable, drawable) 
+    Asteroid.containers = (asteroids, updatable, drawable) 
     AsteroidField.containers = (updatable,)
     asteriodfeild = AsteroidField()
 
@@ -40,11 +40,17 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
         for obj in drawable:
             obj.draw(screen)
         pygame.display.flip()
         # limit fps to 60 return delta time in seconds 
         dt = clock.tick(60)/1000
+        
 
 
 if __name__ == "__main__":
