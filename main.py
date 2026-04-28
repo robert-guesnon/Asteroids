@@ -22,7 +22,7 @@ def main():
 
     asteroids = pygame.sprite.Group()
     Asteroids.containers = (asteroids, updatable, drawable) 
-    AsteroidField.containers = (updatable)
+    AsteroidField.containers = (updatable,)
     asteriodfeild = AsteroidField()
 
     shots = pygame.sprite.Group()
